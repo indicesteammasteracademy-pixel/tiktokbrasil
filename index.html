@@ -106,6 +106,13 @@ h1{font:800 clamp(2.1rem,5.8vw,4.1rem)/1.08 Unbounded,sans-serif;margin:22px 0 1
 .ok2{position:fixed;inset:0;z-index:70;display:none;place-items:center;background:rgba(6,6,12,.88);backdrop-filter:blur(8px);text-align:center}.ok2.on{display:grid;animation:in .4s}
 .ok2 h2{font:800 1.7rem Unbounded,sans-serif;background:linear-gradient(90deg,var(--cy),var(--pk));-webkit-background-clip:text;background-clip:text;color:transparent}
 #toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:#1b1b2e;border:1px solid var(--ln);padding:12px 20px;border-radius:12px;z-index:99;opacity:0;transition:.3s;pointer-events:none;font-size:.9rem}#toast.on{opacity:1;transform:translate(-50%,0)}
+.lnk{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px;font-size:.84rem}.lnk a{color:var(--cy);cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:4px 0}.lnk a:hover{color:var(--pk)}
+.f select{padding:16px 14px;appearance:auto}.f select option{background:#0e0e1a}
+.fil{display:flex;align-items:center;justify-content:center;min-height:56px;margin-bottom:12px;border-radius:14px;border:1.5px dashed rgba(37,244,238,.45);background:rgba(37,244,238,.06);color:var(--cy);cursor:pointer;font-weight:600;padding:10px;text-align:center}.fil input{position:absolute;width:1px;height:1px;opacity:0}
+.ck2{display:flex;gap:8px;align-items:center;margin-bottom:10px;font-size:.88rem}
+.upb{height:8px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden;margin:6px 0 0;display:none}.upb.on{display:block}.upb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cy),var(--pk));transition:width .2s}
+.dlb{position:absolute;bottom:8px;left:8px;z-index:3;background:rgba(254,44,85,.85);border:0;color:#fff;border-radius:9px;padding:5px 8px;cursor:pointer;font-size:.75rem}
+body.prof #nprf,body.prof #tprf,body.adm:not(.prof) #tprf{display:none!important}
 .tabbar{display:none}
 @media(max-width:860px){.hero{grid-template-columns:1fr}.ph{order:-1;width:min(220px,60vw)}}
 @media(max-width:700px){.links a:not(.cta){display:none}.links a.cta{display:none}.fa{grid-template-columns:1fr}
@@ -120,7 +127,7 @@ h1{font:800 clamp(2.1rem,5.8vw,4.1rem)/1.08 Unbounded,sans-serif;margin:22px 0 1
   <div class="brand" data-go="inicio">ITMA<span> TikTok</span></div>
   <div class="links">
     <a data-go="inicio">Inicio</a>
-    <a class="auth" data-go="app">Mis clases</a><a class="auth adm" id="nadm">Alumnos</a><a class="auth" id="nprf">Perfil</a><a class="auth" id="nout">Salir</a>
+    <a class="auth" data-go="app">Mis clases</a><a class="auth adm" id="nsub">Subir clase</a><a class="auth adm" id="nadm">Alumnos</a><a class="auth" id="nprf">Perfil</a><a class="auth" id="nout">Salir</a>
     <a class="cta guest" data-go="ingresar">Iniciar sesión</a>
   </div>
 </nav>
@@ -155,11 +162,11 @@ h1{font:800 clamp(2.1rem,5.8vw,4.1rem)/1.08 Unbounded,sans-serif;margin:22px 0 1
     <div class="flip" id="flip"><div class="in3">
       <div class="face" id="fr">
         <h2>Iniciar sesión</h2><p class="sub">Ingresa con el correo y la contraseña que te enviamos.</p>
-        <div class="f"><input id="em" type="email" placeholder=" " autocomplete="username" autocapitalize="none"><label for="em">Correo</label></div>
-        <div class="f"><input id="pw" type="password" placeholder=" " autocomplete="current-password"><label for="pw">Contraseña</label><button class="eye" type="button" data-eye="pw" aria-label="Mostrar contraseña">👁</button></div>
+        <div class="f" id="fem"><input id="em" type="email" placeholder=" " autocomplete="username" autocapitalize="none"><label for="em">Correo</label></div>
+        <div class="f"><input id="pw" type="password" placeholder=" " autocomplete="current-password"><label for="pw" id="lpw">Contraseña</label><button class="eye" type="button" data-eye="pw" aria-label="Mostrar contraseña">👁</button></div>
         <div class="err" id="e1"></div>
         <button class="btn p gb" id="b1"><span class="tx">Entrar</span><span class="sp"></span></button>
-        <div class="demo" id="demo">🧪 <b>Modo demo</b> (aún sin conectar al servidor)<br><code>temporal</code> → crear contraseña · <code>mal</code> → error · otra → entra · correo con <code>admin</code> → panel</div>
+        <div class="lnk"><a id="olv" role="button" tabindex="0">¿Olvidaste tu contraseña?</a><a id="prof" role="button" tabindex="0">Acceso profesor</a></div>
       </div>
       <div class="face bk" id="bk">
         <h2>Crea tu contraseña</h2><p class="sub">Es tu primer ingreso. Reemplaza la temporal por una propia.</p>
@@ -197,36 +204,55 @@ h1{font:800 clamp(2.1rem,5.8vw,4.1rem)/1.08 Unbounded,sans-serif;margin:22px 0 1
   <div class="err" id="pe"></div><button class="btn p sm" id="pok">Cambiar contraseña</button></div></div>
 
 <div class="ok2" id="okv"><div><h2>¡Bienvenido!</h2><p class="mut" id="hi"></p></div></div>
+<div class="md" id="mu"><div class="mb nw2"><div class="mh"><h3>Subir clase</h3><button class="x" data-close aria-label="Cerrar">✕</button></div>
+  <p class="mut" style="margin-bottom:14px">Sube un video o un PDF. Se guarda en la carpeta del módulo que elijas y aparece para los alumnos.</p>
+  <div class="f"><input id="ut" placeholder=" " maxlength="150"><label for="ut">Título de la clase</label></div>
+  <div class="f"><select id="um" aria-label="Módulo"></select></div>
+  <label class="fil" for="uf"><span id="ufn">Elegir video o PDF</span><input id="uf" type="file" accept="video/*,application/pdf"></label>
+  <label class="mut ck2"><input type="checkbox" id="ub"> Subir bloqueada (los alumnos la verán como "Próximamente")</label>
+  <label class="mut ck2"><input type="checkbox" id="uv"> Avisar por correo a los alumnos</label>
+  <div class="upb" id="upb"><i id="upi"></i></div>
+  <div class="err" id="ue" style="margin-top:10px"></div>
+  <button class="btn p sm" id="uok">Subir clase</button></div></div>
+<div class="md" id="mo"><div class="mb nw2"><div class="mh"><h3>Recuperar contraseña</h3><button class="x" data-close aria-label="Cerrar">✕</button></div>
+  <div id="o1">
+    <p class="sub">Escribe tu correo y te enviaremos un código de 6 números para crear una contraseña nueva.</p>
+    <div class="f"><input id="oe" type="email" placeholder=" " autocapitalize="none" autocomplete="email"><label for="oe">Correo</label></div>
+    <button class="btn p gb" id="ob1"><span class="tx">Enviarme un código</span><span class="sp"></span></button>
+  </div>
+  <div id="o2" hidden>
+    <p class="sub" id="os"></p>
+    <div class="f"><input id="oc" inputmode="numeric" maxlength="6" placeholder=" " autocomplete="one-time-code"><label for="oc">Código de 6 números</label></div>
+    <div class="f"><input id="on1" type="password" placeholder=" " autocomplete="new-password"><label for="on1">Nueva contraseña</label></div>
+    <div class="f"><input id="on2" type="password" placeholder=" " autocomplete="new-password"><label for="on2">Repite la contraseña</label></div>
+    <p class="mut" style="margin:-4px 0 12px;font-size:.8rem">Mínimo 12 caracteres, con mayúscula, minúscula, número y un carácter especial.</p>
+    <button class="btn p gb" id="ob2"><span class="tx">Cambiar y entrar</span><span class="sp"></span></button>
+    <div class="lnk"><a id="ore" role="button" tabindex="0">¿No te llegó? Enviar otro código</a></div>
+  </div>
+  <div class="err" id="oer" style="margin-top:12px"></div>
+</div></div>
 <div id="toast"></div>
 <div class="tabbar">
   <a data-go="inicio"><span>🏠</span>Inicio</a><a class="guest" data-go="ingresar"><span>🔐</span>Entrar</a>
-  <a class="auth" data-go="app"><span>🎬</span>Clases</a><a class="auth adm" id="tadm"><span>👥</span>Alumnos</a><a class="auth" id="tout"><span>🚪</span>Salir</a>
+  <a class="auth" data-go="app"><span>🎬</span>Clases</a><a class="auth adm" id="tsub"><span>⬆️</span>Subir</a><a class="auth adm" id="tadm"><span>👥</span>Alumnos</a><a class="auth" id="tprf"><span>👤</span>Perfil</a><a class="auth" id="tout"><span>🚪</span>Salir</a>
 </div>
 
 <script>
-// Pega aquí la URL de tu Apps Script (termina en /exec). Vacío = modo demo.
-const API = "";
+// URL del Apps Script de ITMA TikTok (termina en /exec)
+const API = "https://script.google.com/macros/s/AKfycbwSiDVmUk82HA9iKVLG9pozRA6eBqLGmWSvRnJI2CwuTZQ6tyKlhSusAOOucDj-BmKN3Q/exec";
 
 const $ = id => document.getElementById(id), wait = ms => new Promise(r => setTimeout(r, ms));
 const el = (t, c, x) => { const e = document.createElement(t); if(c) e.className = c; if(x !== undefined) e.textContent = x; return e; };
 const okId = s => /^[A-Za-z0-9_-]{10,80}$/.test(s);
-const S = {token: localStorage.getItem("tt_token") || "", nombre:"", apellido:"", admin:false, clases:[], vistos:new Set(), modulos:[], mod:0, q:"", email:""};
+const reCorreo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const S = {token: localStorage.getItem("tt_token") || "", nombre:"", admin:false, prof:false, clases:[], vistos:new Set(), modulos:[], mod:0, q:"", email:""};
 let toastT; function toast(m){ const t = $("toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 2600); }
 
-/* ---------- API (con modo demo) ---------- */
+/* ---------- API ---------- */
 async function api(b){
-  if(!API) return demo(b);
+  if(S.token && !b.token) b.token = S.token;
   try{ const r = await fetch(API, {method:"POST", body:JSON.stringify(b)}); return await r.json(); }
   catch(e){ return {error:"No se pudo conectar. Revisa tu internet."}; }
-}
-const DC = [["Bienvenida al curso",0,"video"],["Cómo crear tu primer video",0,"video"],["Guía de ideas de contenido",0,"pdf"],["Monetización paso a paso",1,"video"],["Estrategia avanzada (bloqueada)",1,"video",1],["Plantilla de calendario",1,"pdf"]];
-async function demo(b){
-  await wait(700);
-  const dp = (adm) => ({token:"demo", nombre:"Demo", apellido:"", admin:adm, modulos:["Módulo 1","Módulo 2"], vistos:[], clases:DC.map((c,i) => ({title:c[0], mod:c[1], tipo:c[2], locked:!!c[3], date:Date.now() - i * 864e5 * 3, id:(c[3] && !adm) ? "" : "demo_id_000" + i}))});
-  if(b.action === "login"){ if(b.code === "mal") return {error:"Correo o contraseña incorrectos"}; if(b.code === "temporal") return {debeCambiarClave:true}; S.email = b.email; return dp(/admin/i.test(b.email)); }
-  if(b.action === "init") return {error:"Sesión vencida", vencida:true};
-  if(b.action === "alumnoList") return [{email:"ana@correo.com", nombre:"Ana", apellido:"Gómez", admin:false, pendiente:false, visitas:5, vistas:3, ultima:Date.now()}, {email:"luis@correo.com", nombre:"Luis", apellido:"Pérez", admin:false, pendiente:true, visitas:0, vistas:0, ultima:0}];
-  return {ok:true};
 }
 
 /* ---------- navegación ---------- */
@@ -236,12 +262,20 @@ function go(n){
   document.querySelectorAll(".links a,.tabbar a").forEach(a => a.classList.toggle("on", a.dataset.go === n));
   scrollTo({top:0});
 }
-document.addEventListener("click", e => { const t = e.target.closest("[data-go]"); if(t) go(t.dataset.go); const c = e.target.closest("[data-close]"); if(c) c.closest(".md").classList.remove("on"); });
-document.querySelectorAll(".md").forEach(m => m.addEventListener("click", e => { if(e.target === m) m.classList.remove("on"); }));
+document.addEventListener("click", e => { const t = e.target.closest("[data-go]"); if(t) go(t.dataset.go); const c = e.target.closest("[data-close]"); if(c){ c.closest(".md").classList.remove("on"); $("fr1").src = "about:blank"; } });
+document.querySelectorAll(".md").forEach(m => m.addEventListener("click", e => { if(e.target === m){ m.classList.remove("on"); $("fr1").src = "about:blank"; } }));
 addEventListener("keydown", e => { if(e.key === "Escape"){ document.querySelectorAll(".md.on").forEach(m => m.classList.remove("on")); $("fr1").src = "about:blank"; } });
+document.querySelectorAll("[role=button][tabindex]").forEach(a => a.addEventListener("keydown", e => { if(e.key === "Enter") a.click(); }));
 $("mas").onclick = () => $("feats").scrollIntoView({behavior:"smooth"});
-document.querySelectorAll("[data-eye]").forEach(b => b.onclick = () => { const i = $(b.dataset.eye); i.type = i.type === "password" ? "text" : "password"; b.textContent = i.type === "password" ? "👁" : "🙈"; });
-if(API) $("demo").style.display = "none";
+
+/* 👁 en todos los campos de contraseña */
+document.querySelectorAll('.f input[type="password"]').forEach(i => {
+  let b = i.parentElement.querySelector(".eye");
+  if(!b){ b = el("button", "eye", "👁"); b.type = "button"; i.parentElement.appendChild(b); }
+  b.setAttribute("aria-label", "Mostrar la contraseña");
+  b.onclick = () => { const ver = i.type === "password"; i.type = ver ? "text" : "password"; b.textContent = ver ? "🙈" : "👁"; b.setAttribute("aria-label", ver ? "Ocultar la contraseña" : "Mostrar la contraseña"); };
+});
+function ocultarClaves(){ document.querySelectorAll(".f .eye").forEach(b => { const i = b.parentElement.querySelector("input"); if(i && i.type === "text" && i.autocomplete.indexOf("password") >= 0){ i.type = "password"; b.textContent = "👁"; } }); }
 
 /* palabra que cambia + corazones */
 const ws = ["TikTok", "tu contenido", "tus ventas", "tu comunidad"]; let wi = 0;
@@ -250,34 +284,54 @@ setInterval(() => { if(!$("v-inicio").classList.contains("on") || document.hidde
 
 /* ---------- sesión ---------- */
 function aplicar(r){
-  S.nombre = r.nombre || ""; S.apellido = r.apellido || ""; S.admin = !!r.admin; S.clases = r.clases || []; S.vistos = new Set(r.vistos || []); S.modulos = r.modulos || []; S.mod = 0; S.q = "";
-  document.body.classList.add("in"); document.body.classList.toggle("adm", S.admin);
-  $("hola").textContent = "Hola" + (S.nombre ? ", " + S.nombre : "");
+  S.nombre = r.nombre || ""; S.email = r.email || ""; S.prof = r.rol === "prof"; S.admin = S.prof || !!r.admin;
+  S.clases = r.clases || []; S.vistos = new Set(r.vistos || []); S.modulos = r.modulos || [];
+  if(S.mod >= S.modulos.length) S.mod = 0;
+  document.body.classList.add("in"); document.body.classList.toggle("adm", S.admin); document.body.classList.toggle("prof", S.prof);
+  $("hola").textContent = S.prof ? "Panel del profesor" : "Hola" + (S.nombre ? ", " + S.nombre.split(" ")[0] : "");
   tabs(); dibujar();
+}
+// Los administradores necesitan la vista completa (con las clases bloqueadas)
+async function recargar(){
+  const r = await api({action:"datos", vistaAdmin:true});
+  if(r.error){ if(r.sesion) cerrar(r.error); else toast(r.error); return false; }
+  aplicar(r); return true;
 }
 async function entrar(r, anim){
   S.token = r.token; try{ localStorage.setItem("tt_token", r.token); }catch(e){}
   aplicar(r);
+  if(S.admin && !S.prof) await recargar();
   if(anim){ $("hi").textContent = "Cargando tus clases…"; $("okv").classList.add("on"); await wait(1300); $("okv").classList.remove("on"); }
-  go("app"); $("pw").value = $("n1").value = $("n2").value = ""; flipTo(false);
+  go("app"); $("pw").value = $("n1").value = $("n2").value = ""; ocultarClaves(); flipTo(false); modoProf(false);
 }
-function salir(){
-  if(S.token) api({action:"logout", token:S.token});
+function cerrar(msg){
   S.token = ""; try{ localStorage.removeItem("tt_token"); }catch(e){}
-  document.body.classList.remove("in", "adm"); go("inicio");
+  document.body.classList.remove("in", "adm", "prof"); go(msg ? "ingresar" : "inicio");
+  if(msg) $("e1").textContent = msg;
 }
-$("nout").onclick = $("tout").onclick = salir;
-(async function(){ if(!S.token) return; const r = await api({action:"init", token:S.token}); if(r.error){ if(r.vencida){ S.token = ""; try{ localStorage.removeItem("tt_token"); }catch(e){} } return; } aplicar(r); go("app"); })();
+$("nout").onclick = $("tout").onclick = () => cerrar("");
+(async function(){ if(!S.token) return; if(await recargar()) go("app"); })();
 
 /* ---------- login con tarjeta 3D ---------- */
 const flip = $("flip"); $("bk").inert = true;
 function flipTo(on){ flip.classList.toggle("fl", on); $("fr").inert = on; $("bk").inert = !on; }
 function fail(id, m){ $(id).textContent = m; flip.classList.remove("sh"); void flip.offsetWidth; flip.classList.add("sh"); }
 async function run(btn, fn){ btn.classList.add("load"); try{ await fn(); } finally { btn.classList.remove("load"); } }
-let tmp = {};
+let tmp = {}, esProf = false;
+function modoProf(on){
+  esProf = on; $("fem").style.display = on ? "none" : ""; $("lpw").textContent = on ? "Clave de profesor" : "Contraseña";
+  $("prof").textContent = on ? "Soy alumno" : "Acceso profesor"; $("olv").style.display = on ? "none" : ""; $("e1").textContent = ""; $("pw").value = "";
+  document.querySelector("#fr .sub").textContent = on ? "Acceso del profesor principal." : "Ingresa con el correo y la contraseña que te enviamos.";
+}
+$("prof").onclick = () => modoProf(!esProf);
 $("b1").onclick = () => run($("b1"), async () => {
-  const email = $("em").value.trim(), code = $("pw").value; $("e1").textContent = "";
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail("e1", "Escribe un correo válido.");
+  const email = $("em").value.trim().toLowerCase(), code = $("pw").value.trim(); $("e1").textContent = "";
+  if(esProf){
+    if(!code) return fail("e1", "Escribe la clave de profesor.");
+    const r = await api({action:"profLogin", password:code}); if(r.error) return fail("e1", r.error);
+    return entrar(r, true);
+  }
+  if(!reCorreo.test(email)) return fail("e1", "Escribe un correo válido.");
   if(!code) return fail("e1", "Escribe tu contraseña.");
   const r = await api({action:"login", email, code}); if(r.error) return fail("e1", r.error);
   tmp = {email, code}; if(r.debeCambiarClave) return flipTo(true);
@@ -285,15 +339,39 @@ $("b1").onclick = () => run($("b1"), async () => {
 });
 [$("em"), $("pw")].forEach(i => i.addEventListener("keydown", e => { if(e.key === "Enter") $("b1").click(); }));
 const R = {len:v => v.length >= 12, up:v => /[A-Z]/.test(v), lo:v => /[a-z]/.test(v), nu:v => /[0-9]/.test(v), sp:v => /[^A-Za-z0-9]/.test(v)};
-function reglas(v, ul, bar){ let ok = 0; ul.querySelectorAll("li").forEach(li => { const p = R[li.dataset.r](v); li.classList.toggle("ok", p); ok += p; }); bar.style.width = ok * 20 + "%"; bar.style.background = ok < 3 ? "var(--pk)" : ok < 5 ? "#ffbe3c" : "var(--ok)"; }
+const cumple = v => Object.values(R).every(f => f(v)) && v === v.trim();
+function reglas(v, ul, bar){ let ok = 0; ul.querySelectorAll("li").forEach(li => { const p = R[li.dataset.r](v); li.classList.toggle("ok", p); ok += p; }); bar.style.width = ok * 20 + "%"; bar.style.background = ok < 3 ? "var(--pk)" : ok < 5 ? "#f5b942" : "var(--ok)"; }
 $("n1").oninput = () => reglas($("n1").value, $("rl"), $("bar"));
 $("b2").onclick = () => run($("b2"), async () => {
   const a = $("n1").value, b = $("n2").value; $("e2").textContent = "";
-  if(!Object.values(R).every(f => f(a))) return fail("e2", "Aún no cumple todos los requisitos.");
+  if(!cumple(a)) return fail("e2", "Aún no cumple todos los requisitos.");
   if(a !== b) return fail("e2", "Las contraseñas no coinciden.");
   const r = await api({action:"cambiarClaveInicial", email:tmp.email, code:tmp.code, nuevaClave:a, confirmacion:b}); if(r.error) return fail("e2", r.error);
-  const l = await api({action:"login", email:tmp.email, code:a}); if(l.error){ flipTo(false); return fail("e1", "Contraseña actualizada. Inicia sesión de nuevo."); }
-  entrar(l, true);
+  tmp = {}; entrar(r, true);
+});
+
+/* ---------- ¿Olvidaste tu contraseña? ---------- */
+let oCorreo = "";
+function oPaso(n){ $("o1").hidden = n !== 1; $("o2").hidden = n !== 2; }
+$("olv").onclick = () => { $("oe").value = $("em").value.trim(); $("oer").textContent = ""; oPaso(1); $("mo").classList.add("on"); $("oe").focus(); };
+async function pedirCodigo(email, btn){
+  $("oer").textContent = "";
+  if(!reCorreo.test(email)) return $("oer").textContent = "Escribe un correo válido.";
+  await run(btn, async () => {
+    const r = await api({action:"recuperarPedir", email}); if(r.error) return $("oer").textContent = r.error;
+    oCorreo = email; $("os").textContent = r.mensaje || "Te enviamos un código."; oPaso(2); $("oc").focus();
+  });
+}
+$("ob1").onclick = () => pedirCodigo($("oe").value.trim().toLowerCase(), $("ob1"));
+$("oe").addEventListener("keydown", e => { if(e.key === "Enter") $("ob1").click(); });
+$("ore").onclick = () => pedirCodigo(oCorreo, $("ob2"));
+$("ob2").onclick = () => run($("ob2"), async () => {
+  const codigo = $("oc").value.replace(/\D/g, ""), a = $("on1").value, b = $("on2").value; $("oer").textContent = "";
+  if(codigo.length !== 6) return $("oer").textContent = "Escribe el código de 6 números que te llegó al correo.";
+  if(!cumple(a)) return $("oer").textContent = "La contraseña debe tener 12 caracteres o más, con mayúscula, minúscula, número y un carácter especial.";
+  if(a !== b) return $("oer").textContent = "Las contraseñas no coinciden.";
+  const r = await api({action:"recuperarCambiar", email:oCorreo, codigo, nuevaClave:a, confirmacion:b}); if(r.error) return $("oer").textContent = r.error;
+  $("oc").value = $("on1").value = $("on2").value = ""; $("mo").classList.remove("on"); entrar(r, true);
 });
 
 /* ---------- clases ---------- */
@@ -303,7 +381,8 @@ function tabs(){
 }
 $("q").oninput = e => { S.q = e.target.value.trim().toLowerCase(); dibujar(); };
 function progreso(){
-  const ab = S.clases.filter(c => c.id), v = ab.filter(c => S.vistos.has(c.id)).length;
+  if(S.prof){ $("prog").textContent = S.clases.length + " archivos en total"; $("pbar").style.width = "0"; return; }
+  const ab = S.clases.filter(c => c.id && !c.locked), v = ab.filter(c => S.vistos.has(c.id)).length;
   $("prog").textContent = ab.length ? v + " de " + ab.length + " clases vistas" : "Aún no hay clases disponibles";
   $("pbar").style.width = ab.length ? (v / ab.length * 100) + "%" : "0%";
 }
@@ -313,58 +392,104 @@ function dibujar(){
   if(!l.length){ g.appendChild(el("div", "empty", S.q ? "No encontramos clases con ese nombre." : "Todavía no hay clases en este módulo.")); return; }
   l.forEach(c => {
     const d = el("div", "cd" + (c.locked && !S.admin ? " lk" : "")), th = el("div", "th", c.locked && !S.admin ? "🔒" : c.tipo === "pdf" ? "📄" : "▶");
+    d.tabIndex = 0; d.setAttribute("role", "button");
     if(c.id && c.tipo === "video" && okId(c.id)){ const im = el("img"); im.loading = "lazy"; im.alt = ""; im.src = "https://drive.google.com/thumbnail?id=" + c.id + "&sz=w480"; im.onerror = () => im.remove(); th.appendChild(im); }
     th.appendChild(el("span", "tg", c.tipo === "pdf" ? "PDF" : "VIDEO"));
     if(Date.now() - c.date < 7 * 864e5 && !c.locked) th.appendChild(el("span", "tg nw", "NUEVA"));
     if(c.id && S.vistos.has(c.id)) th.appendChild(el("span", "ck", "✓"));
     d.appendChild(th);
     const b = el("div", "cb"); b.appendChild(el("h4", "", c.title)); if(c.locked) b.appendChild(el("small", "", S.admin ? "Bloqueada para alumnos" : "Próximamente")); d.appendChild(b);
-    if(S.admin && c.id){ const k = el("button", "lkb", c.locked ? "🔓 Abrir" : "🔒 Bloquear"); k.onclick = async e => { e.stopPropagation(); const r = await api({action:"lock", token:S.token, id:c.id, locked:!c.locked}); if(r.error) return toast(r.error); c.locked = !c.locked; dibujar(); toast(c.locked ? "Clase bloqueada" : "Clase disponible"); }; d.appendChild(k); }
-    d.onclick = () => abrir(c); g.appendChild(d);
+    if(S.admin && c.id){
+      const k = el("button", "lkb", c.locked ? "🔓 Abrir" : "🔒 Bloquear");
+      k.onclick = async e => { e.stopPropagation(); const avisar = c.locked && c.tipo !== "pdf" && confirm("¿Avisar por correo a los alumnos que esta clase ya está disponible?"); k.disabled = true; const r = await api({action:"lock", id:c.id, locked:!c.locked, avisar}); toast(r.error || (c.locked ? "Clase abierta" : "Clase bloqueada")); recargar(); };
+      th.appendChild(k);
+      const x = el("button", "dlb", "🗑 Eliminar");
+      x.onclick = async e => { e.stopPropagation(); if(!confirm("¿Eliminar «" + c.title + "»?\n\nSe envía a la papelera de Drive y se puede recuperar durante 30 días.")) return; x.disabled = true; const r = await api({action:"borrar", id:c.id}); toast(r.error || "Clase eliminada"); recargar(); };
+      th.appendChild(x);
+    }
+    d.onclick = () => abrir(c); d.onkeydown = e => { if(e.key === "Enter") abrir(c); };
+    g.appendChild(d);
   });
 }
 function abrir(c){
   if(!c.id || !okId(c.id)) return toast(c.locked ? "Esta clase aún no está disponible." : "No se pudo abrir la clase.");
   $("mvt").textContent = c.title; $("fr1").src = "https://drive.google.com/file/d/" + c.id + "/preview"; $("mv").classList.add("on");
-  if(!S.vistos.has(c.id)){ S.vistos.add(c.id); api({action:"visto", token:S.token, id:c.id}); dibujar(); }
+  if(!S.prof && !S.vistos.has(c.id)){ S.vistos.add(c.id); api({action:"visto", id:c.id}); dibujar(); }
 }
-$("mv").addEventListener("click", e => { if(e.target === $("mv") || e.target.closest("[data-close]")) $("fr1").src = "about:blank"; });
+
+/* ---------- subir clase (administradores) ---------- */
+$("nsub").onclick = $("tsub").onclick = () => {
+  const s = $("um"); s.textContent = ""; S.modulos.forEach((m, i) => { const o = el("option", "", m); o.value = i; s.appendChild(o); }); s.value = S.mod;
+  $("ue").textContent = ""; $("upb").classList.remove("on"); $("upi").style.width = "0"; $("mu").classList.add("on");
+};
+$("uf").onchange = () => { const f = $("uf").files[0]; $("ufn").textContent = f ? f.name : "Elegir video o PDF"; };
+$("uok").onclick = async () => {
+  const file = $("uf").files[0], titulo = $("ut").value.trim(), modulo = Number($("um").value) || 0, msg = $("ue"), b = $("uok");
+  msg.textContent = "";
+  if(!titulo || !file) return msg.textContent = "Escribe el título y elige un video o un PDF.";
+  b.disabled = true; msg.textContent = "Preparando la subida…";
+  const ext = (file.name.split(".").pop() || "mp4").toLowerCase(), name = Date.now() + "." + ext, tipo = file.type || (ext === "pdf" ? "application/pdf" : "video/mp4");
+  const s = await api({action:"session", modulo, name, type:tipo, origin:location.origin});
+  if(s.error || !s.url){ msg.textContent = "Error: " + (s.error || "no se pudo iniciar la subida"); b.disabled = false; return; }
+  $("upb").classList.add("on");
+  const xhr = new XMLHttpRequest(); let avance = 0;
+  xhr.open("PUT", s.url); xhr.setRequestHeader("Content-Type", tipo);
+  xhr.upload.onprogress = e => { avance = e.loaded / e.total; $("upi").style.width = Math.round(avance * 100) + "%"; msg.textContent = "Subiendo… " + Math.round(avance * 100) + "%"; };
+  const terminar = async () => {
+    msg.textContent = "Guardando en la carpeta…";
+    const f = await api({action:"finish", modulo, name, title:titulo, locked:$("ub").checked, avisar:$("uv").checked});
+    b.disabled = false;
+    if(f.error){ msg.textContent = "Error: " + f.error; return; }
+    $("ut").value = ""; $("uf").value = ""; $("ufn").textContent = "Elegir video o PDF"; $("upb").classList.remove("on"); $("mu").classList.remove("on");
+    toast("¡Clase subida!" + (f.aviso ? " Aviso enviado a " + f.aviso.enviados + " alumnos." : "")); S.mod = modulo; recargar();
+  };
+  xhr.onload = terminar;
+  xhr.onerror = () => { if(avance > 0.99) terminar(); else { msg.textContent = "Se cortó la subida. Revisa tu internet e intenta de nuevo."; b.disabled = false; } };
+  xhr.send(file);
+};
 
 /* ---------- perfil ---------- */
-$("nprf").onclick = () => { $("pn").textContent = (S.nombre + " " + S.apellido).trim(); $("pe").textContent = ""; $("p0").value = $("p1").value = $("p2").value = ""; $("mp").classList.add("on"); };
+$("nprf").onclick = $("tprf").onclick = () => { $("pn").textContent = S.nombre + (S.email ? " · " + S.email : ""); $("pe").textContent = ""; $("p0").value = $("p1").value = $("p2").value = ""; ocultarClaves(); $("mp").classList.add("on"); };
 $("pok").onclick = async () => {
   const a = $("p0").value, n = $("p1").value, c = $("p2").value; $("pe").textContent = "";
   if(!a) return $("pe").textContent = "Escribe tu contraseña actual.";
-  if(!Object.values(R).every(f => f(n))) return $("pe").textContent = "La nueva contraseña no cumple los requisitos.";
+  if(!cumple(n)) return $("pe").textContent = "La nueva contraseña no cumple los requisitos.";
   if(n !== c) return $("pe").textContent = "Las contraseñas no coinciden.";
-  const r = await api({action:"cambiarClave", token:S.token, actual:a, nueva:n}); if(r.error) return $("pe").textContent = r.error;
+  const r = await api({action:"perfilEdit", nombre:S.nombre || S.email.split("@")[0], apellido:"", codeActual:a, nuevoCode:n});
+  if(r.error) return $("pe").textContent = r.error;
+  if(r.token){ S.token = r.token; try{ localStorage.setItem("tt_token", r.token); }catch(e){} }
   $("mp").classList.remove("on"); toast("Contraseña actualizada");
 };
 
 /* ---------- alumnos (solo administradores) ---------- */
 async function listaAl(){
-  const box = $("al"); box.textContent = "Cargando…"; const r = await api({action:"alumnoList", token:S.token});
+  const box = $("al"); box.textContent = "Cargando…"; const r = await api({action:"alumnoList"});
   box.textContent = ""; if(r.error) return box.appendChild(el("div", "err", r.error));
+  if(!r.length) return box.appendChild(el("p", "mut", "Todavía no hay alumnos."));
+  box.appendChild(el("p", "mut", r.length + " alumnos registrados")).style.marginBottom = "10px";
   r.forEach(a => {
-    const row = el("div", "row"), i = el("div"), nm = el("b", "", (a.nombre + " " + a.apellido).trim() || a.email);
+    const row = el("div", "row"), i = el("div"), nm = el("b", "", a.nombre || a.email);
     if(a.admin) nm.appendChild(el("span", "tag", "ADMIN")); if(a.pendiente) nm.appendChild(el("span", "tag pn", "PENDIENTE"));
-    i.appendChild(nm); i.appendChild(el("small", "", a.email + " · " + a.visitas + " visitas · " + a.vistas + " clases vistas" + (a.ultima ? " · última: " + new Date(a.ultima).toLocaleDateString("es-CO") : "")));
+    i.appendChild(nm); i.appendChild(el("small", "", a.email + (a.pendiente ? " · aún no ha entrado" : "")));
     row.appendChild(i);
     const bs = el("div"); bs.style.cssText = "display:flex;gap:6px;flex-wrap:wrap";
     const mk = (t, cls, fn) => { const b = el("button", "btn sm " + cls, t); b.onclick = fn; bs.appendChild(b); };
-    mk("Restablecer", "", async () => { if(!confirm("¿Enviar una nueva contraseña temporal a " + a.email + "?")) return; const x = await api({action:"alumnoReset", token:S.token, email:a.email}); toast(x.error || "Contraseña temporal enviada"); listaAl(); });
-    mk(a.admin ? "Quitar admin" : "Hacer admin", "", async () => { const x = await api({action:"adminSet", token:S.token, email:a.email, admin:!a.admin}); toast(x.error || "Rol actualizado"); listaAl(); });
-    mk("Eliminar", "dn", async () => { if(!confirm("¿Eliminar a " + a.email + "? No se puede deshacer.")) return; const x = await api({action:"alumnoDel", token:S.token, email:a.email}); toast(x.error || "Alumno eliminado"); listaAl(); });
+    mk("Restablecer", "", async () => { if(!confirm("¿Enviar una nueva contraseña temporal a " + a.email + "?")) return; const x = await api({action:"alumnoReset", email:a.email}); toast(x.error || "Contraseña temporal enviada"); listaAl(); });
+    if(S.prof) mk(a.admin ? "Quitar admin" : "Hacer admin", "", async () => { const x = await api({action:"adminSet", email:a.email, admin:!a.admin}); toast(x.error || "Rol actualizado"); listaAl(); });
+    mk("Eliminar", "dn", async () => { if(!confirm("¿Eliminar a " + a.email + "? No se puede deshacer.")) return; const x = await api({action:"alumnoDel", email:a.email}); toast(x.error || "Alumno eliminado"); listaAl(); });
     row.appendChild(bs); box.appendChild(row);
   });
 }
-$("nadm").onclick = $("tadm").onclick = () => { $("am").textContent = ""; $("ma").classList.add("on"); listaAl(); };
+$("nadm").onclick = $("tadm").onclick = () => { $("am").textContent = ""; $("aad").parentElement.style.display = S.prof ? "flex" : "none"; $("ma").classList.add("on"); listaAl(); };
 $("aok").onclick = async () => {
-  const b = $("aok"); $("am").textContent = ""; b.disabled = true;
-  const r = await api({action:"alumnoAdd", token:S.token, nombre:$("an").value, apellido:$("aa").value, email:$("ae").value, admin:$("aad").checked});
+  const b = $("aok"); $("am").textContent = "";
+  if(!reCorreo.test($("ae").value.trim())) return $("am").textContent = "Escribe un correo válido.";
+  b.disabled = true;
+  const r = await api({action:"alumnoAdd", nombre:$("an").value, apellido:$("aa").value, email:$("ae").value, admin:S.prof && $("aad").checked});
   b.disabled = false; if(r.error) return $("am").textContent = r.error;
   $("an").value = $("aa").value = $("ae").value = ""; $("aad").checked = false; toast("Agregado. Le llegó su contraseña temporal."); listaAl();
 };
+
 go("inicio");
 </script>
 </body>
